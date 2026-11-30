@@ -1,6 +1,7 @@
 
 package br.edu.eda.bingo.controller;
 
+import br.edu.eda.bingo.dto.PartidaEstadoDTO;
 import br.edu.eda.bingo.model.Bolinha;
 import br.edu.eda.bingo.model.Cartela;
 import br.edu.eda.bingo.model.Partida;
@@ -79,6 +80,10 @@ public class BingoController {
         return ResponseEntity.ok(resultado);
     }
 
+    @GetMapping("/estado")
+    public ResponseEntity<PartidaEstadoDTO> obterEstado() {
+        return ResponseEntity.ok(bingoService.obterEstadoPartida());
+    }
 
 
     public record IniciarPartidaRequest(TipoVitoria tipoVitoria) {}

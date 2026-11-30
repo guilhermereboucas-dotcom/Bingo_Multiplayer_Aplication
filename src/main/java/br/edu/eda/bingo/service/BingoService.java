@@ -1,5 +1,6 @@
 package br.edu.eda.bingo.service;
 
+import br.edu.eda.bingo.dto.PartidaEstadoDTO;
 import br.edu.eda.bingo.exception.ConflitoPartidaException;
 import br.edu.eda.bingo.model.Bolinha;
 import br.edu.eda.bingo.model.Cartela;
@@ -229,4 +230,17 @@ public class BingoService {
                 "Cartela ainda não completou o padrão de vitória."
         );
     }
+
+    // 6. Consultar estado atual da partida
+    public synchronized PartidaEstadoDTO obterEstadoPartida() {
+
+        if (partidaAtual == null) {
+            throw new RegraNegocioException(
+                    "Não existe uma partida iniciada."
+            );
+        }
+
+        return PartidaEstadoDTO.from(partidaAtual);
+    }
+
 }

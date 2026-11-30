@@ -1,10 +1,136 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
+
 <head>
     <meta charset="UTF-8">
-    <title>Title</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Bingo Multiplayer - Jogador</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/sockjs-client@1/dist/sockjs.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@stomp/stompjs@7/bundles/stomp.umd.min.js"></script>
+
+    <script src="js/jogador.js" defer></script>
 </head>
+
 <body>
+
+<header class="header">
+
+    <a href="index.html" class="logo">
+        <span>B</span>INGO
+    </a>
+
+    <span class="header-subtitle">ÁREA DO JOGADOR</span>
+
+</header>
+
+<main class="panel-container">
+
+    <h1 class="panel-title">Painel do jogador</h1>
+
+    <p class="panel-description">
+        Acompanhe os sorteios e complete sua cartela.
+    </p>
+
+    <div id="alerta" aria-live="polite"></div>
+
+    <!-- Cadastro -->
+
+    <section class="panel-card" id="cadastro">
+
+        <h2>Entrar na partida</h2>
+
+        <label for="nomeJogador">Seu nome</label>
+
+        <input
+                type="text"
+                id="nomeJogador"
+                placeholder="Digite seu nome"
+                maxlength="50"
+        >
+
+        <br><br>
+
+        <button class="btn-primary" id="btnEntrar">
+            Entrar e gerar cartela
+        </button>
+
+    </section>
+
+    <!-- Área do jogo -->
+
+    <section id="areaJogo" hidden>
+
+        <div class="panel-card">
+
+            <h2>Olá, <span id="nomeExibido"></span>!</h2>
+
+            <span class="status" id="statusPartida">
+                AGUARDANDO
+            </span>
+
+        </div>
+
+        <div class="panel-card">
+
+            <h2>Última bolinha sorteada</h2>
+
+            <div class="drawn-ball">
+
+                <strong id="ultimaBola">--</strong>
+
+                <span id="ultimaLetra">---</span>
+
+            </div>
+
+        </div>
+
+        <div class="panel-card">
+
+            <h2>Sua cartela</h2>
+
+            <div class="bingo-card">
+
+                <div class="bingo-grid" id="cartela">
+
+                    <div class="bingo-header">B</div>
+                    <div class="bingo-header">I</div>
+                    <div class="bingo-header">N</div>
+                    <div class="bingo-header">G</div>
+                    <div class="bingo-header">O</div>
+
+                </div>
+
+            </div>
+
+            <p class="panel-description">
+                Clique nos números sorteados para marcá-los.
+            </p>
+
+            <button class="btn-primary" id="btnBingo">
+                GRITAR BINGO!
+            </button>
+
+        </div>
+
+        <div class="panel-card">
+
+            <h2>Números sorteados</h2>
+
+            <div class="history-list" id="historico"></div>
+
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    Bingo Multiplayer • Área do jogador
+</footer>
 
 </body>
 </html>

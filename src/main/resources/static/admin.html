@@ -1,10 +1,121 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
+
 <head>
     <meta charset="UTF-8">
-    <title>Title</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Bingo Multiplayer - Administrador</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/sockjs-client@1/dist/sockjs.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@stomp/stompjs@7/bundles/stomp.umd.min.js"></script>
+
+    <script src="js/admin.js" defer></script>
 </head>
+
 <body>
+
+<header class="header">
+
+    <a href="index.html" class="logo">
+        <span>B</span>INGO
+    </a>
+
+    <span class="header-subtitle">PAINEL ADMINISTRATIVO</span>
+
+</header>
+
+<main class="panel-container">
+
+    <h1 class="panel-title">Painel administrativo</h1>
+
+    <p class="panel-description">
+        Gerencie a partida e controle os sorteios.
+    </p>
+
+    <div id="alerta" aria-live="polite"></div>
+
+    <!-- Configuração da partida -->
+
+    <section class="panel-card" id="configuracao">
+
+        <h2>Configurar partida</h2>
+
+        <label for="tipoVitoria">Padrão de vitória</label>
+
+        <select id="tipoVitoria">
+
+            <option value="LINHA">Linha completa</option>
+
+            <option value="COLUNA">Coluna completa</option>
+
+            <option value="DIAGONAL">Diagonal completa</option>
+
+            <option value="CARTELA_CHEIA">Cartela cheia</option>
+
+        </select>
+
+        <br><br>
+
+        <button class="btn-primary" id="btnIniciar">
+            Iniciar partida
+        </button>
+
+    </section>
+
+    <!-- Controle da partida -->
+
+    <section id="areaPartida" hidden>
+
+        <div class="panel-card">
+
+            <h2>Estado da partida</h2>
+
+            <span class="status" id="statusPartida">
+                AGUARDANDO
+            </span>
+
+            <p style="margin-top: 15px; color: var(--text-muted);">
+                Jogadores conectados: <strong id="totalJogadores">0</strong>
+            </p>
+
+        </div>
+
+        <div class="panel-card">
+
+            <h2>Globo de sorteio</h2>
+
+            <div class="drawn-ball">
+
+                <strong id="numeroSorteado">--</strong>
+
+                <span id="letraSorteada">---</span>
+
+            </div>
+
+            <button class="btn-primary" id="btnSortear">
+                Sortear próxima bolinha
+            </button>
+
+        </div>
+
+        <div class="panel-card">
+
+            <h2>Histórico de sorteios</h2>
+
+            <div class="history-list" id="historico"></div>
+
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    Bingo Multiplayer • Administração
+</footer>
 
 </body>
 </html>
