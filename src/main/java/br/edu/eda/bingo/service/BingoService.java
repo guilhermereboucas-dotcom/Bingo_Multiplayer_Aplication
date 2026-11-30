@@ -1,5 +1,6 @@
 package br.edu.eda.bingo.service;
 
+import br.edu.eda.bingo.exception.ConflitoPartidaException;
 import br.edu.eda.bingo.model.Bolinha;
 import br.edu.eda.bingo.model.Cartela;
 import br.edu.eda.bingo.model.Partida;
@@ -114,8 +115,13 @@ public class BingoService {
 
             partidaAtual.setStatus(StatusPartida.FINALIZADA);
 
-            throw new RegraNegocioException(
-                    "Todas as bolas já foram sorteadas."
+            messagingTemplate.convertAndSend(
+                    "/topic/status-sala",
+                    partidaAtual
+            );
+
+            throw new ConflitoPartidaException(
+                    "Todas as bolas já foram extraídas!"
             );
         }
 
@@ -132,7 +138,6 @@ public class BingoService {
 
         return bolinha;
     }
-
     // 4. Marcar número na cartela
     public boolean marcarNumeroNaCartela(String cartelaId, int numero) {
 

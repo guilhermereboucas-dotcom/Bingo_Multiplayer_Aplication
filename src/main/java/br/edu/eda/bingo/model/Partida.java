@@ -1,5 +1,8 @@
 package br.edu.eda.bingo.model;
 
+import lombok.Getter;
+import lombok.Setter;
+
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -12,6 +15,8 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.UUID;
 
+@Getter
+@Setter
 public class Partida {
 
     private final String id;
@@ -66,35 +71,15 @@ public class Partida {
         cartelas.put(cartela.getId(), cartela);
     }
 
-    public void setTipoVitoria(TipoVitoria tipoVitoria) {
-        this.tipoVitoria = tipoVitoria;
-    }
-
-    public void setStatus(StatusPartida status) {
-        this.status = status;
-    }
-
-    public StatusPartida getStatus() {
-        return status;
-    }
-
-    public TipoVitoria getTipoVitoria() {
-        return tipoVitoria;
-    }
-
-    public NavigableSet<Integer> getHistoricoSorteados() {
-        return historicoSorteados;
-    }
-
-    public void setUltimaBola(Bolinha ultimaBola) {
-        this.ultimaBola = ultimaBola;
-    }
-
     public Cartela buscarCartela(String cartelaId) {
         return cartelas.get(cartelaId);
     }
 
     public void registrarVencedor(Cartela cartela) {
         vencedores.add(cartela);
+    }
+
+    public int getTotalJogadores() {
+        return cartelas.size();
     }
 }
